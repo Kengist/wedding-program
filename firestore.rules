@@ -1,0 +1,17 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /programme/{document} {
+      allow read: if true;
+      allow create, update: if request.auth != null
+        && request.auth.token.email == "pathopeiyke@gmail.com"
+        && request.resource.data.wedding.bride is string
+        && request.resource.data.hymns is list
+        && request.resource.data.programme is list;
+      allow delete: if false;
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
