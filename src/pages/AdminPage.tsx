@@ -56,7 +56,7 @@ function EditorFrame({
   wedding,
   children,
 }: {
-  wedding: { monogram: string; bride: string; groom: string; event: string };
+  wedding: { monogram: string; event: string };
   children: ReactNode;
 }) {
   return (
@@ -72,12 +72,9 @@ function EditorFrame({
             {wedding.event}
           </p>
           <h1 className="mt-1 text-center font-serif text-4xl leading-none text-pine">Sign in</h1>
-          <p className="text-center font-script text-3xl leading-tight text-peach">
-            {wedding.bride} & {wedding.groom}
-          </p>
-          <GoldRings className="mx-auto mt-1 h-7 w-12" />
-          <p className="mt-2 mb-5 text-center text-sm leading-relaxed text-muted">
-            Private editor for the wedding programme. Use the admin account created in Firebase.
+          <GoldRings className="mx-auto mt-3 h-7 w-12" />
+          <p className="mt-3 mb-5 text-center text-sm leading-relaxed text-muted">
+            Private editor for the wedding programme.
           </p>
           {children}
         </div>
